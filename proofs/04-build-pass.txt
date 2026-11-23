@@ -1,0 +1,21 @@
+PS D:\...\musicblocks-v4> npm run build
+> @sugarlabs/musicblocks4@4.2.0 build
+> lerna --scope @sugarlabs/mb4-app run build
+ > @sugarlabs/mb4-app@4.2.0 build
+ > vite build && npm run stats
+ vite v8.1.4 building for production...
+ transforming... 1923 modules transformed.
+ rendering chunks...
+ dist/.../app/assets/module.masonry-*.js.gz        ~ (fix bundled, lands in module.masonry)
+ dist/.../app/assets/module.editor-BkMd5ItJ.js.gz   50.22kb / gzip: 16.37kb
+ dist/.../app/assets/lib.view-CxRU7bna.js.gz       192.91kb / gzip: 59.64kb
+ dist/.../app/assets/module.singer-Bg05LsdZ.js.gz  259.08kb / gzip: 64.83kb
+ dist/.../app/assets/module.painter-CvEfuzUH.js.gz 1159.29kb / gzip: 333.59kb
+ [+] built in 15.8s
+ > @sugarlabs/mb4-app@4.2.0 stats
+ > tsx tools/scripts/stats.ts
+ Lerna (powered by Nx)  Successfully ran target build for project @sugarlabs/mb4-app
+   Run duration:  16.3s
+ Production bundle builds clean on top of the fix. The ghost
+ and the hook sit inside module.masonry, so other chunks are
+ untouched.

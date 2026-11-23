@@ -1,0 +1,19 @@
+PS D:\...\musicblocks-v4\modules\masonry> npm test
+> @sugarlabs/mb4-module-masonry@4.2.0 test
+> vitest --passWithNoTests
+ RUN  v4.1.11  D:/.../musicblocks-v4/modules/masonry
+ [dom] src/components/Workspace/DragGhost.test.tsx (4 tests)    <- was 3 on develop
+ [OK] DragGhost > mounts its positioning node hidden, with no brick in it, until a drag starts   145ms
+ [OK] DragGhost > draws a folded brick at its folded size, not the size its cavity would give it 235ms
+ [OK] DragGhost > keeps the fold toggle on a folded brick, drawn disabled with no tower behind it 66ms
+ [OK] DragGhost > draws at the workspace scale so the ghost matches the brick that will land      27ms    <- new, locks AC #1
+ ...
+ [OK] |dom| src/components/Workspace/DisconnectShadowView.test.tsx > renders nothing when there is no disconnect shadow 27ms
+ Test Files  63 passed (63)
+      Tests  986 passed (986)        <- +1 over develop (985)
+   Duration  56.7s
+ The new test flips useWorkspaceScaleStore to level 3 and asserts
+ the rendered SVG height grows versus the default-level ghost.
+ On develop this test fails (height is identical because the
+ ghost ignores workspace zoom); after the fix the ghost rebuilds
+ its model at the live level, so the SVG height tracks it.

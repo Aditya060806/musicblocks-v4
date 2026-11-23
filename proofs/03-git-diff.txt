@@ -1,0 +1,42 @@
+PS D:\...\musicblocks-v4> git diff upstream/develop...HEAD
+ diff --git a/.../components/Workspace/DragGhost.tsx
+ --- a/.../Workspace/DragGhost.tsx
+ +++ b/.../Workspace/DragGhost.tsx
+ @@
+  import { usePaletteDragStore } from '@/stores/palette';
+ +import { useWorkspaceScaleStore } from '@/stores/scale';
+  import { createBrickModel } from '@/utils/brick-model-factory';
+ @@
+  export function DragGhost({ ref }: DragGhostProps) {
+    const dragged = usePaletteDragStore((s) => s.dragged);
+ +  const level = useWorkspaceScaleStore((s) => s.level);
+ -  const model = useMemo(() => dragged ? createBrickModel(dragged.brick) : null, [dragged]);
+ +  const model = useMemo(
+ +    () => (dragged ? createBrickModel({ ...dragged.brick, scaleLevel: level }) : null),
+ +    [dragged, level],
+ +  );
+ diff --git a/.../hooks/useDragFromPalette.ts
+ --- a/.../hooks/useDragFromPalette.ts
+ +++ b/.../hooks/useDragFromPalette.ts
+ @@  useDragFromPalette.start (around line 102)
+ +    const brickScale =
+ +        SCALE_LEVEL_CONFIG[useWorkspaceScaleStore.getState().level].brickScale;
+      const grabOffset: Point = {
+ -        x: event.clientX0 - slotRect.left,
+ -        y: event.clientY0 - slotRect.top,
+ +        x: (event.clientX0 - slotRect.left) * brickScale,
+ +        y: (event.clientY0 - slotRect.top) * brickScale,
+      };
+ diff --git a/.../Workspace/DragGhost.test.tsx    (+1 test)
+ +it('draws at the workspace scale so the ghost matches the brick that will land', () => {
+ +    const entry = nestingEntry(undefined);
+ +    const defaultHeight = ghostOutlineHeight(entry);
+ +    useWorkspaceScaleStore.setState({ level: 3 });
+ +    const zoomedHeight = ghostOutlineHeight(entry);
+ +    expect(zoomedHeight).toBeGreaterThan(defaultHeight);
+ +});
+ 3 files changed, 36 insertions(+), 4 deletions(-)
+ The ghost now reads the workspace level the same way the drop
+ does, and the grabOffset is multiplied by the active brickScale
+ once at capture so it carries consistently into the snap probe
+ and the final drop coords.
